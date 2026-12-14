@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#edf3f1" />
+  <meta name="description"
+    content="RescueLine: an interactive water-rescue graphics experiment with simulated waves, projectile motion, and a rescue rope." />
+  <title>RescueLine — A line can change everything</title>
+</head>
+
+<body>
+  <header class="site-header">
+    <a href="./" class="wordmark" aria-label="RescueLine home">
+      <span class="logo-ring" aria-hidden="true"></span>
+      <span>rescue<span class="wordmark-light">line</span><span class="red-dot">.</span></span>
+    </a>
+    <span class="header-context">INTERACTIVE GRAPHICS LAB / CSBP421</span>
+    
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-line"></span> SMALL ACTION. REAL PURPOSE.</p>
+        <h1>A line can change<br />everything<span class="red-dot">.</span></h1>
+      </div>
+      <div class="hero-aside">
+        <p>Aim a little closer. Reach a little further.<br />Explore the physics behind a water rescue.</p>
+      </div>
+    </section>
+
+    <section class="movement-bar" aria-label="Rescuer movement controls">
+      <div class="movement-intro"><strong>Take control of the rescuer</strong><span>WASD / arrow keys to move · Shift to
+          sprint · Click the scene for keyboard control</span></div>
+      <div class="direction-pad" role="group" aria-label="Move the rescuer on the deck">
+        <button data-move="0,-1" aria-label="Move rescuer north">↑</button>
+        <button data-move="-1,0" aria-label="Move rescuer west">←</button>
+        <button data-move="0,1" aria-label="Move rescuer south">↓</button>
+        <button data-move="1,0" aria-label="Move rescuer east">→</button>
+      </div>
+      <label class="sprint-label"><input id="sprint-mode" type="checkbox" /> Sprint</label>
+      <button id="nearest-edge" class="nearest-edge">Move to nearest edge ↗</button>
+      <output id="rescuer-position" aria-label="Rescuer position">X 0.0 · Z 4.6 m</output>
+    </section>
+
+    <div class="experiment-layout">
+      <section class="scene-card" aria-label="Interactive water rescue scene">
+        <div id="rescue-scene"></div>
+        <div class="scene-topbar">
+          <div class="scene-pill"><span class="status-dot" id="live-dot"></span><span id="live-label">LIVE
+              SIMULATION</span></div>
+          <span class="scene-location">12 × 8 M POOL / <span id="pool-depth">3.4</span> M DEEP</span>
+        </div>
+        <div class="view-switch" role="group" aria-label="Camera view">
+          <button id="perspective-view" class="view-button active" aria-pressed="true">Perspective</button>
+          <button id="top-view" class="view-button" aria-pressed="false">Top view</button>
+        </div>
+        <div class="scene-legend"><span><i class="legend-swatch red"></i> Rescuer</span><span><i
+              class="legend-swatch blue"></i> Swimmer</span><span><i class="legend-swatch mint"></i> Safe zone</span>
+        </div>
+        <div class="scene-bottom">
+          <p id="interaction-hint">Click water to aim · Drag to orbit · Scroll to zoom</p>
+          <button id="reset-view" class="scene-button" aria-label="Reset camera view">Reset view ↗</button>
+        </div>
+        <div id="scene-error" class="scene-error" role="alert" hidden></div>
+        <div id="pause-overlay" class="pause-overlay" hidden>SIMULATION PAUSED</div>
+        <div id="success-banner" class="success-banner" role="status" hidden>
+          <span class="success-symbol" aria-hidden="true">✓</span>
+          <div><strong>Out of the water. Care is still needed.</strong>
+            <p id="success-detail">A small action made the difference.</p>
+          </div>
+        </div>
+      </section>
+
+      <aside class="mission-panel" aria-label="Rescue controls">
+        <div class="panel-header"><span class="eyebrow">YOUR NEXT MOVE</span><span class="panel-number">/ 01</span>
+        </div>
+        <h2 id="mission-heading">Make the connection.</h2>
+        <p id="mission-description" class="mission-description">The swimmer needs a lifeline. Aim the ring close enough
+          for them to reach.</p>
+        <ol class="mission-steps" aria-label="Rescue progress">
+          <li id="stage-aim" class="active"><span>01</span>
+            <div><strong>Aim & throw</strong><small>Put the ring within reach.</small></div><b aria-hidden="true">↗</b>
+          </li>
+          <li id="stage-reel"><span>02</span>
+            <div><strong>Bring them closer</strong><small>Reel the swimmer to the edge.</small></div><b
+              aria-hidden="true">↗</b>
+          </li>
+          <li id="stage-safe"><span>03</span>
+            <div><strong>Extract & assess</strong><small>Care continues on the deck.</small></div><b
+              aria-hidden="true">✓</b>
+          </li>
+        </ol>
+        <div class="status-message" id="rescue-status" role="status">Ready when you are. Click the water to aim.</div>
+        <section id="care-panel" class="care-panel" aria-label="Post-rescue assessment" hidden>
+          <h3>Post-rescue assessment</h3>
+          <p id="care-status" role="status">Bringing the swimmer onto the deck…</p>
+          <button id="assess-person" class="assessment-button" disabled>Show assessment sequence</button>
+          <p class="care-caution">Do not try to drain or force water out. Contact emergency services and follow
+            dispatcher instructions. If unresponsive and not breathing normally, CPR and an AED may be needed. This app
+            does not place calls or diagnose the person.</p>
+          <a href="https://www.sja.org.uk/get-advice/first-aid-advice/breathing-difficulties/drowning/" target="_blank"
+            rel="noopener noreferrer">Read clinically reviewed first-aid guidance ↗</a>
+        </section>
+        <div id="throw-controls">
+          <div class="range-control">
+            <div><label for="throw-power">Throw power</label><output id="power-value" for="throw-power">100%</output>
+            </div>
+            <input id="throw-power" type="range" min="60" max="140" step="1" value="100" />
+            <div class="range-labels"><span>Underthrow</span><span>Overthrow</span></div>
+          </div>
+          <div class="aim-row"><span>Aim point <output id="aim-value">1.2, −1.5 m</output></span><button
+              id="aim-swimmer" class="text-button">Aim at swimmer ↗</button></div>
+          <button id="throw-ring" class="primary-button">Throw the lifeline <span aria-hidden="true">↗</span></button>
+          <button id="reel-in" class="reel-button" aria-pressed="false" disabled>Reel in the swimmer <span
+              aria-hidden="true">←</span></button>
+        </div>
+        <div class="control-divider"></div>
+        <div class="range-control current-control">
+          <div><label for="current">Cross-current</label><output id="current-value" for="current">0.0 m/s</output></div>
+          <input id="current" type="range" min="-100" max="100" step="5" value="0" />
+        </div>
+        <div class="switch-row"><label for="water-mesh">Reveal water mesh</label><input id="water-mesh"
+            type="checkbox" /></div>
+        <div class="switch-row"><label for="calm-motion">Calmer character motion</label><input id="calm-motion"
+            type="checkbox" /></div>
+        <div class="switch-row"><label for="ripple-mode">Touch to make ripples</label><input id="ripple-mode"
+            type="checkbox" /></div>
+        <div class="secondary-actions"><button id="pause-rescue">Ⅱ Pause</button><button id="reset-rescue">↺ Start
+            again</button><button id="splash-water" title="Create a ripple at the aim point"
+            aria-label="Create a water ripple">≋</button></div>
+        <p class="keyboard-hint"><kbd>Space</kbd> pause <span>·</span><kbd>R</kbd> reset <span>·</span><kbd>E</kbd> reel
+        </p>
+      </aside>
+    </div>
+
+    <section class="metrics" aria-label="Live experiment measurements">
+      <article><span class="metric-label">RESCUE TIME</span>
+        <div><span id="rescue-time">0.0</span><small>s</small></div>
+        <p>Simulation time, not wall time</p>
+      </article>
+      <article><span class="metric-label">LIFELINES THROWN</span>
+        <div><span id="throw-count">0</span><small>attempts</small></div>
+        <p>Try, observe, adjust</p>
+      </article>
+      <article><span class="metric-label">CLOSEST APPROACH</span>
+        <div><span id="closest-distance">—</span><small>m</small></div>
+        <p>Ring to swimmer, near the surface</p>
+      </article>
+      <article><span class="metric-label">RENDER RATE</span>
+        <div><span id="rescue-fps">—</span><small>fps</small></div>
+        <p><span id="water-node-count">3,185</span> simulated water samples</p>
+      </article>
+    </section>
+
+
+    <footer><span class="footer-mark">rescue<span>line.</span></span>
+      <p>Computer graphics with a human purpose.</p><a href="https://jeantimex.github.io/threejs-water/" target="_blank"
+        rel="noopener noreferrer">Water-demo inspiration ↗</a>
+    </footer>
+  </main>
+  <script type="module" src="/src/rescue-main.js"></script>
+</body>
+
+</html>

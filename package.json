@@ -1,0 +1,21 @@
+{
+  "name": "rescueline",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive RescueLine water-rescue graphics application",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.3"
+  }
+}
